@@ -1,0 +1,16 @@
+Date,Category,Amount,Description
+2026-01-02,Food,250.0,Lunch
+2026-01-03,Transport,80.0,Bus fare
+2026-01-04,Shopping,1200.0,Clothes
+2026-01-05,Food,180.0,Breakfast
+2026-01-06,Bills,950.0,Electricity
+2026-01-07,Transport,150.0,Auto
+2026-01-08,Food,300.0,Dinner - amount missing
+2026-01-09,Unknown,300.0,Category missing
+2026-01-10,Entertainment,500.0,Movie
+2026-01-11,Shopping,750.0,Shoes
+2026-01-12,Bills,1100.0,Internet
+2026-01-13,Food,220.0,Snacks
+2026-01-14,Transport,300.0,Fuel - amount missing
+2026-01-15,Entertainment,400.0,Game
+2026-01-02,Food,160.0,Tea - date missing
