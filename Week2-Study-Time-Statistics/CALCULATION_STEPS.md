@@ -24,7 +24,7 @@ The one-feature linear model uses mean squared error (MSE). Study hours and mark
 - Learning rate 0.01: final MSE = **0.01028679**
 - Learning rate 0.1: final MSE = **0.00998054**
 
-For this dataset/configuration, 0.1 reaches a slightly lower final loss. The comparison depends on the data, scaling, initialization and iteration count. The loss-versus-iteration graph is saved in outputs/gradient_descent_loss.svg and outputs/gradient_descent_loss.png.
+For this dataset/configuration, 0.1 reaches a slightly lower final loss. The comparison depends on the data, scaling, initialization and iteration count. The loss-versus-iteration graph is saved as outputs/gradient_descent_loss.svg.
 
 ## 4. Outlier test
 Replace the final study-hour value 5.0 with 25.0:
