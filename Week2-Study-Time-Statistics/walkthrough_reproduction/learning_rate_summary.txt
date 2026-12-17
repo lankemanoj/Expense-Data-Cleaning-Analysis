@@ -1,0 +1,9 @@
+Walkthrough learning-rate comparison (12 updates; each run resets w=0)
+rate=0.01: final weight=1.3828, final MSE=1.777503
+rate=0.05: final weight=1.9989, final MSE=0.000005
+rate=0.3: final weight=-2311.6628, final MSE=24980831.774311
+
+Interpretation:
+- 0.01 decreases loss more gradually.
+- 0.05 converges close to the target weight 2 for this example.
+- 0.3 is too large and diverges; its loss grows rapidly.

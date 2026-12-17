@@ -1,17 +1,18 @@
 # Week 2 – Mathematics & Statistics for Machine Learning: Study-time Statistics
 
-This project implements the Week 2 practical task using eight daily study-hour values and paired quiz marks.
+This project completes the Week 2 independent practical task and reproduces the supplied Hands-On Code Walkthrough in a separate folder.
 
-## Files
-- `study_hours.csv`: eight paired observations.
-- `study_time_analysis.py`: main analysis and output generation.
-- `CALCULATION_STEPS.md`: formulas, calculated values and interpretations.
-- `walkthrough_reproduction/`: separate gradient-descent example and its recorded output. The screenshots provided for this task do not show the Sheet 3 walkthrough's exact supplied inputs; compare this example with Sheet 3 and replace its inputs if they differ.
+## Project contents
+- `study_hours.csv`: eight paired study-hour and quiz-mark observations.
+- `study_time_analysis.py`: descriptive statistics, vector operations, covariance/correlation, gradient descent, outlier test, constant-vector test, and loss plot.
+- `CALCULATION_STEPS.md`: formulas, worked values, and interpretations.
+- `requirements.txt`: NumPy and Matplotlib dependencies.
 - `test_study_time_analysis.py`: normal and boundary-case tests.
-- `outputs/analysis_output.txt`: actual numerical output.
-- `outputs/gradient_descent_loss.svg`: loss-versus-iteration plot.
-- `outputs/outlier_comparison.csv`: outlier comparison.
-- `outputs/test_results.txt`: test evidence.
+- `outputs/analysis_output.txt`: actual analysis output.
+- `outputs/gradient_descent_loss.svg`: loss-versus-iteration graph for learning rates 0.01 and 0.1.
+- `outputs/outlier_comparison.csv`: original and outlier statistics.
+- `outputs/test_results.txt`: test run evidence.
+- `walkthrough_reproduction/`: separate reproduction of the examples visible in the supplied Hands-On Code Walkthrough video. See its `WALKTHROUGH_VERIFICATION.md`.
 
 ## Run on Windows
 ```bat
@@ -20,7 +21,9 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python study_time_analysis.py
 python -m unittest -v test_study_time_analysis.py
-python walkthrough_reproduction\walkthrough_gradient_descent.py
+python walkthrough_reproduction\lesson.py
+python walkthrough_reproduction\learn_one_weight.py
+python walkthrough_reproduction\learning_rate_comparison.py
 ```
 
 ## Run on macOS/Linux
@@ -30,14 +33,23 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python study_time_analysis.py
 python -m unittest -v test_study_time_analysis.py
-python walkthrough_reproduction/walkthrough_gradient_descent.py
+python walkthrough_reproduction/lesson.py
+python walkthrough_reproduction/learn_one_weight.py
+python walkthrough_reproduction/learning_rate_comparison.py
 ```
 
-## Conventions
-Population variance and standard deviation use ddof=0 (divide by N); sample variance and standard deviation use ddof=1 (divide by N-1). Covariance is sample covariance. Correlation is Pearson correlation and is undefined if either vector has zero standard deviation. Gradient descent standardizes both variables and uses MSE loss. The main independent task compares learning rates 0.01 and 0.1 over 200 iterations.
+## Statistical conventions
+Population variance and standard deviation use `ddof=0` (divide by N); sample variance and standard deviation use `ddof=1` (divide by N-1). Covariance is sample covariance. Correlation is Pearson correlation and is undefined when either vector has zero standard deviation. Gradient descent standardizes study hours and quiz marks and uses mean squared error (MSE).
 
-## Data provenance
-Self-created synthetic data; no external dataset or personal study records.
+## Dataset provenance
+The eight paired observations are a self-created synthetic dataset. No external dataset or personal study records are used.
 
-## Observations and limitations
-The mean and variance change substantially under the 25.0-hour outlier while the median stays constant. The constant-vector test has zero standard deviation, so correlation is undefined and is handled explicitly. Correlation indicates association, not causation. The sample is small and fictional. The exact Sheet 3 walkthrough inputs must be checked against the original walkthrough sheet before claiming an exact reproduction.
+## Key observations
+- Mean study time is 2.8125 hours and median is 2.75 hours.
+- Pearson correlation is approximately 0.994997 for this small synthetic paired dataset; correlation does not establish causation.
+- Replacing 5.0 with 25.0 raises the mean from 2.8125 to 5.3125 and population variance from 1.5586 to 56.2461, while the median remains 2.75.
+- A constant vector has zero standard deviation, so Pearson correlation is undefined; the code handles this without division by zero.
+- For the independent task's standardized model, compare the loss curves for learning rates 0.01 and 0.1.
+
+## Limitations
+The dataset is small and fictional. Gradient-descent results depend on scaling, initialization, learning rate, and iteration count. Correlation indicates association, not causation.

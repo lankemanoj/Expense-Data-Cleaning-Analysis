@@ -1,9 +1,0 @@
-Walkthrough reproduction
-x: [1.0, 2.0, 3.0]
-y: [2.0, 4.0, 6.0]
-Initial weight: 0.0
-Learning rate: 0.05
-Iteration 1: loss=18.666667, gradient=-18.666667, updated_weight=0.933333
-Iteration 2: loss=5.309630, gradient=-9.955556, updated_weight=1.431111
-Iteration 3: loss=1.510295, gradient=-5.309630, updated_weight=1.696593
-Final weight: 1.696593
