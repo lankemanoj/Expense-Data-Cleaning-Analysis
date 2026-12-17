@@ -1,0 +1,38 @@
+# Calculation Steps and Interpretation
+
+## Descriptive statistics
+Study hours: 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0 (N=8).
+
+- Mean = 22.5 / 8 = **2.8125 hours**
+- Median = (2.5 + 3.0) / 2 = **2.75 hours**
+- Population variance (divide by N) = **1.55859375 hours²**
+- Sample variance (divide by N-1) = **1.78125 hours²**
+- Population standard deviation = **1.248436 hours**
+- Sample standard deviation = **1.334635 hours**
+
+## Paired vector calculations
+Quiz marks: 42, 48, 55, 62, 68, 74, 81, 88.
+
+- Dot product = sum(hours[i] × marks[i]) = **1606**
+- Sample covariance (ddof=1) = **21.303571**
+- Pearson correlation = **0.994997**
+
+This is a strong positive association in a small synthetic dataset; it does not prove causation.
+
+## Gradient descent
+The one-feature linear model uses MSE. Study hours and marks are standardized, and weight and bias start at zero. After 200 iterations:
+- Learning rate 0.01: final loss = **0.01028679**
+- Learning rate 0.1: final loss = **0.00998054**
+
+For this dataset/configuration, 0.1 reaches a slightly lower final loss. The comparison depends on the data, scaling, initialization and iteration count.
+
+## Outlier test
+Replace 5.0 with 25.0:
+- Mean: **2.8125 → 5.3125**
+- Median: **2.75 → 2.75**
+- Population variance: **1.5586 → 56.2461**
+
+The extreme value pulls the mean upward and greatly increases variance, while the median is unchanged.
+
+## Constant-vector test
+For [5,5,5,5,5,5,5,5], mean=5, variance=0 and standard deviation=0. Pearson correlation is undefined because its denominator includes standard deviations; the script handles this instead of dividing by zero.
