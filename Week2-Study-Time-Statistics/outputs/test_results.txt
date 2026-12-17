@@ -1,0 +1,9 @@
+test_constant_vector_correlation_is_handled (test_study_time_analysis.StudyTimeTests.test_constant_vector_correlation_is_handled) ... ok
+test_gradient_descent_reduces_loss (test_study_time_analysis.StudyTimeTests.test_gradient_descent_reduces_loss) ... ok
+test_mean_and_median (test_study_time_analysis.StudyTimeTests.test_mean_and_median) ... ok
+test_sample_and_population_variance_differ (test_study_time_analysis.StudyTimeTests.test_sample_and_population_variance_differ) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK
